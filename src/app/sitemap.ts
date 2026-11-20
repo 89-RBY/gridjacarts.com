@@ -54,12 +54,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const posts = await getBlogPosts();
     const publishedPosts = posts.filter((post) => post.status === 'published');
 
+    // Each locale has its own slug; the legacy `slug` field is the Romanian one and
+    // isn't the canonical URL for /it and /en.
     blogRoutes = locales.flatMap((locale) =>
       publishedPosts.map((post) => ({
-        url: `${SITE_URL}/${locale}/blog/${post.slug}`,
+        url: `${SITE_URL}/${locale}/blog/${post.slugs[locale]}`,
         lastModified: new Date(post.updatedAt),
         changeFrequency: 'weekly' as const,
         priority: 0.6,
+        alternates: {
+          languages: Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}/blog/${post.slugs[l]}`])),
+        },
       }))
     );
   } catch (error) {

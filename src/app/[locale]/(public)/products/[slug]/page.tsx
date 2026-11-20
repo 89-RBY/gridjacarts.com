@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Target } from 'lucide-react';
@@ -9,7 +9,13 @@ interface ProductDetailPageProps {
   params: { locale: string; slug: string };
 }
 
-export const dynamic = 'force-dynamic';
+// Database-backed: cached and regenerated in the background at most every 5 minutes
+export const revalidate = 300;
+
+// Slugs come from the database: render on first visit, then serve from cache
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params: { locale, slug } }: ProductDetailPageProps) {
   const product = await getProductBySlug(slug).catch(() => null);
@@ -24,6 +30,7 @@ export async function generateMetadata({ params: { locale, slug } }: ProductDeta
 }
 
 export default async function ProductDetailPage({ params: { locale, slug } }: ProductDetailPageProps) {
+  unstable_setRequestLocale(locale);
   const product = await getProductBySlug(slug).catch(() => null);
   if (!product) notFound();
 

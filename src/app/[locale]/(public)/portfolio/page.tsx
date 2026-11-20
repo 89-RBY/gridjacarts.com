@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
 import { ExternalLink, Zap } from 'lucide-react';
 import { localeAlternates } from '@/lib/seo';
@@ -8,9 +8,6 @@ import { getPortfolioProjects, screenshotFor } from '@/lib/portfolio';
 interface PortfolioPageProps {
   params: { locale: string };
 }
-
-// Force dynamic rendering due to next-intl usage
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params: { locale } }: PortfolioPageProps) {
   const t = await getTranslations({ locale, namespace: 'portfolio' });
@@ -22,6 +19,7 @@ export async function generateMetadata({ params: { locale } }: PortfolioPageProp
 }
 
 export default function PortfolioPage({ params: { locale } }: PortfolioPageProps) {
+  unstable_setRequestLocale(locale);
   const t = useTranslations('portfolio');
 
   const projects = getPortfolioProjects(locale);

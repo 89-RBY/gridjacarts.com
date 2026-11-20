@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getBlogPostBySlug } from '@/lib/data';
@@ -11,8 +11,13 @@ interface BlogPostPageProps {
   params: { locale: string; slug: string };
 }
 
-// Force dynamic rendering - no static generation at build time
-export const dynamic = 'force-dynamic';
+// Database-backed: cached and regenerated in the background at most every 5 minutes
+export const revalidate = 300;
+
+// Slugs come from the database: render on first visit, then serve from cache
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params: { locale, slug } }: BlogPostPageProps) {
   try {
@@ -40,6 +45,7 @@ export async function generateMetadata({ params: { locale, slug } }: BlogPostPag
 }
 
 export default async function BlogPostPage({ params: { locale, slug } }: BlogPostPageProps) {
+  unstable_setRequestLocale(locale);
   const post = await getBlogPostBySlug(slug, locale);
   const t = await getTranslations({ locale, namespace: 'blog' });
 

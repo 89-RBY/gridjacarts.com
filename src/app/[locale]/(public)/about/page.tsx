@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { Handshake, Lightbulb, Award, Eye, Target, Compass } from 'lucide-react';
 import TeamList from '@/components/TeamList';
 import { localeAlternates } from '@/lib/seo';
@@ -7,8 +7,6 @@ import { localeAlternates } from '@/lib/seo';
 interface AboutPageProps {
   params: { locale: string };
 }
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params: { locale } }: AboutPageProps) {
   const t = await getTranslations({ locale, namespace: 'about' });
@@ -20,6 +18,7 @@ export async function generateMetadata({ params: { locale } }: AboutPageProps) {
 }
 
 export default function AboutPage({ params: { locale } }: AboutPageProps) {
+  unstable_setRequestLocale(locale);
   const t = useTranslations('about');
 
   const values = [

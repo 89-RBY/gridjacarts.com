@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { ArrowRight, Bot, Database, Rocket, FlaskConical, Github, Zap } from 'lucide-react';
 import { localeAlternates } from '@/lib/seo';
@@ -7,8 +7,6 @@ import { localeAlternates } from '@/lib/seo';
 interface LabsPageProps {
   params: { locale: string };
 }
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params: { locale } }: LabsPageProps) {
   const t = await getTranslations({ locale, namespace: 'labs' });
@@ -20,6 +18,7 @@ export async function generateMetadata({ params: { locale } }: LabsPageProps) {
 }
 
 export default function LabsPage({ params: { locale } }: LabsPageProps) {
+  unstable_setRequestLocale(locale);
   const t = useTranslations('labs');
   const tCommon = useTranslations('common');
 

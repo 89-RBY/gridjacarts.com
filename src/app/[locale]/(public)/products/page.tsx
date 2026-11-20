@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Package } from 'lucide-react';
 import { getProducts } from '@/lib/data';
@@ -9,7 +9,8 @@ interface ProductsPageProps {
   params: { locale: string };
 }
 
-export const dynamic = 'force-dynamic';
+// Database-backed: cached and regenerated in the background at most every 5 minutes
+export const revalidate = 300;
 
 export async function generateMetadata({ params: { locale } }: ProductsPageProps) {
   const t = await getTranslations({ locale, namespace: 'products' });
@@ -21,6 +22,7 @@ export async function generateMetadata({ params: { locale } }: ProductsPageProps
 }
 
 export default async function ProductsPage({ params: { locale } }: ProductsPageProps) {
+  unstable_setRequestLocale(locale);
   let products: Awaited<ReturnType<typeof getProducts>> = [];
   try {
     products = await getProducts();

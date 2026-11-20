@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { Mail, Phone, MapPin, Calendar, Facebook, Instagram, Linkedin } from 'lucide-react';
 import Link from 'next/link';
 import { localeAlternates } from '@/lib/seo';
@@ -8,8 +8,6 @@ import ContactForm from '@/components/ContactForm';
 interface ContactPageProps {
   params: { locale: string };
 }
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params: { locale } }: ContactPageProps) {
   const t = await getTranslations({ locale, namespace: 'contact' });
@@ -21,6 +19,7 @@ export async function generateMetadata({ params: { locale } }: ContactPageProps)
 }
 
 export default function ContactPage({ params: { locale } }: ContactPageProps) {
+  unstable_setRequestLocale(locale);
   const t = useTranslations('contact');
   const tCommon = useTranslations('common');
 

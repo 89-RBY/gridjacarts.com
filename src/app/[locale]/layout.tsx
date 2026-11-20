@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { locales } from '@/i18n';
@@ -18,9 +18,6 @@ interface LocaleLayoutProps {
   children: React.ReactNode;
   params: { locale: string };
 }
-
-// Force dynamic rendering since we fetch settings from database
-export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -83,6 +80,7 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  unstable_setRequestLocale(locale);
   const messages = await getMessages();
 
   return (

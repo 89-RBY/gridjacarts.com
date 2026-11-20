@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -29,7 +29,8 @@ interface HomePageProps {
   params: { locale: string };
 }
 
-export const dynamic = 'force-dynamic';
+// Database-backed: cached and regenerated in the background at most every 5 minutes
+export const revalidate = 300;
 
 export async function generateMetadata({ params: { locale } }: HomePageProps) {
   const t = await getTranslations({ locale, namespace: 'home' });
@@ -42,6 +43,7 @@ export async function generateMetadata({ params: { locale } }: HomePageProps) {
 }
 
 export default async function HomePage({ params: { locale } }: HomePageProps) {
+  unstable_setRequestLocale(locale);
   let featuredProducts: Awaited<ReturnType<typeof getFeaturedProducts>> = [];
   try {
     featuredProducts = await getFeaturedProducts();

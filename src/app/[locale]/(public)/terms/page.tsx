@@ -1,8 +1,6 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { localeAlternates } from '@/lib/seo';
-
-export const dynamic = 'force-dynamic';
 
 interface PageProps {
     params: { locale: string };
@@ -24,6 +22,7 @@ export async function generateMetadata({ params: { locale } }: PageProps) {
 }
 
 export default function TermsPage({ params: { locale } }: PageProps) {
+  unstable_setRequestLocale(locale);
     const t = useTranslations('footer');
 
     const content = {

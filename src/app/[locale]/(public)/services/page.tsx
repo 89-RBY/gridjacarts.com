@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import {
   Code2,
@@ -24,8 +24,6 @@ interface ServicesPageProps {
   params: { locale: string };
 }
 
-export const dynamic = 'force-dynamic';
-
 export async function generateMetadata({ params: { locale } }: ServicesPageProps) {
   const t = await getTranslations({ locale, namespace: 'services' });
   return {
@@ -36,6 +34,7 @@ export async function generateMetadata({ params: { locale } }: ServicesPageProps
 }
 
 export default function ServicesPage({ params: { locale } }: ServicesPageProps) {
+  unstable_setRequestLocale(locale);
   const t = useTranslations('services');
   const tCommon = useTranslations('common');
   const loc = locale as 'ro' | 'en' | 'it';

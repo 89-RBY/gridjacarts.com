@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -10,14 +10,19 @@ import {
   Workflow,
   Package
 } from 'lucide-react';
-import { getServicePageBySlug, getAllProducts } from '@/lib/data';
+import { getServicePageBySlug, getAllProducts, getAllServicePages } from '@/lib/data';
 import { localeAlternates } from '@/lib/seo';
 
 interface ServiceDetailPageProps {
   params: { locale: string; slug: string };
 }
 
-export const dynamic = 'force-dynamic';
+// Database-backed: cached and regenerated in the background at most every 5 minutes
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return getAllServicePages().map((service) => ({ slug: service.slug }));
+}
 
 export async function generateMetadata({ params: { locale, slug } }: ServiceDetailPageProps) {
   const service = getServicePageBySlug(slug);
@@ -32,6 +37,7 @@ export async function generateMetadata({ params: { locale, slug } }: ServiceDeta
 }
 
 export default async function ServiceDetailPage({ params: { locale, slug } }: ServiceDetailPageProps) {
+  unstable_setRequestLocale(locale);
   const service = getServicePageBySlug(slug);
   if (!service) notFound();
 

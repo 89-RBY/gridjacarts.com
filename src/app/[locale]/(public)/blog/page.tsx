@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getBlogPosts } from '@/lib/data';
 import { Calendar, User, ArrowRight } from 'lucide-react';
@@ -8,7 +8,8 @@ interface BlogPageProps {
   params: { locale: string };
 }
 
-export const dynamic = 'force-dynamic';
+// Database-backed: cached and regenerated in the background at most every 5 minutes
+export const revalidate = 300;
 
 export async function generateMetadata({ params: { locale } }: BlogPageProps) {
   const t = await getTranslations({ locale, namespace: 'blog' });
@@ -20,6 +21,7 @@ export async function generateMetadata({ params: { locale } }: BlogPageProps) {
 }
 
 export default async function BlogPage({ params: { locale } }: BlogPageProps) {
+  unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'blog' });
   const tCommon = await getTranslations({ locale, namespace: 'common' });
 
