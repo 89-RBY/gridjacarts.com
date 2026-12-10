@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
 
 /* ==========================================================================
    DESIGN TOKENS — Software House (dark-first)
@@ -428,4 +428,211 @@
 
 .prose pre {
   @apply bg-tech-surface border border-tech-border rounded-xl p-4 overflow-x-auto;
+}
+
+
+/* ==========================================================================
+   HOME V2 — redesigned homepage
+   ========================================================================== */
+@property --v2-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.v2-h1 {
+  font-size: clamp(2.35rem, 6.4vw, 5.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.v2-h2 {
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.v2-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.v2-shine {
+  background: linear-gradient(100deg, #00ff88 0%, #00d4ff 35%, #a7ffd8 50%, #00d4ff 65%, #00ff88 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: v2-shine 7s linear infinite;
+}
+@keyframes v2-shine {
+  to { background-position: -250% center; }
+}
+.v2-metric {
+  font-size: clamp(4.5rem, 10vw, 8rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  background: linear-gradient(180deg, #ffffff 10%, #00ff88 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.v2-outline-num {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(0, 255, 136, 0.7);
+  line-height: 1;
+}
+
+.v2-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+
+/* Scroll reveal */
+.v2-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.v2-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cursor spotlight on cards */
+.v2-spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.v2-spotlight::before,
+.v2-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.v2-spotlight::before {
+  padding: 1px;
+  background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgba(0, 255, 136, 0.6), transparent 45%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+.v2-spotlight::after {
+  background: radial-gradient(600px circle at var(--mx, -999px) var(--my, -999px), rgba(0, 255, 136, 0.07), transparent 45%);
+  z-index: 0;
+}
+.v2-spotlight:hover::before,
+.v2-spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Animated gradient border (featured product) */
+.v2-glow-border {
+  position: relative;
+  padding: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.v2-glow-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--v2-angle), transparent 0 55%, #00ff88 72%, #00d4ff 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: v2-angle 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes v2-angle {
+  to { --v2-angle: 360deg; }
+}
+
+/* Hero 3D tilt */
+.v2-tilt { perspective: 1600px; }
+.v2-tilt-inner {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v2-parallax {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 40px);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes v2-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.v2-float { animation: v2-float 7s ease-in-out infinite; }
+.v2-float-slow { animation: v2-float 9s ease-in-out infinite; animation-delay: -3s; }
+
+@keyframes v2-marquee {
+  to { transform: translateX(-50%); }
+}
+.v2-marquee { animation: v2-marquee 45s linear infinite; }
+.v2-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+@keyframes v2-aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6%, -8%) scale(1.15); }
+}
+.v2-aurora {
+  filter: blur(90px);
+  animation: v2-aurora 18s ease-in-out infinite;
+}
+
+@keyframes v2-dash {
+  to { stroke-dashoffset: -40; }
+}
+.v2-flow {
+  stroke-dasharray: 4 6;
+  animation: v2-dash 1.4s linear infinite;
+}
+
+@keyframes v2-breathe {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.v2-breathe { animation: v2-breathe 3s ease-in-out infinite; }
+
+@keyframes v2-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.6); }
+  100% { box-shadow: 0 0 0 8px rgba(0, 255, 136, 0); }
+}
+.v2-pulse-ring { animation: v2-pulse 1.2s ease-out infinite; }
+
+@keyframes v2-bar {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.7); }
+}
+.v2-bar {
+  transform-origin: bottom;
+  animation: v2-bar 3.2s ease-in-out infinite;
+}
+
+@keyframes v2-spin { to { transform: rotate(360deg); } }
+.v2-spin-slow { animation: v2-spin 40s linear infinite; }
+.v2-spin-rev { animation: v2-spin 28s linear infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-reveal { opacity: 1; transform: none; transition: none; }
+  .v2-float, .v2-float-slow, .v2-marquee, .v2-aurora, .v2-flow, .v2-breathe,
+  .v2-pulse-ring, .v2-bar, .v2-spin-slow, .v2-spin-rev, .v2-shine, .v2-glow-border::before {
+    animation: none;
+  }
 }

@@ -777,9 +777,12 @@ function mapProduct(product: {
   };
 }
 
+// Discontinued products: kept in the database, never shown on public pages
+export const RETIRED_PRODUCT_SLUGS = ['leachatix'];
+
 export async function getProducts(): Promise<Product[]> {
   const products = await prisma.product.findMany({
-    where: { status: { in: ['LIVE', 'BETA'] } },
+    where: { status: { in: ['LIVE', 'BETA'] }, slug: { notIn: RETIRED_PRODUCT_SLUGS } },
     orderBy: [{ featured: 'desc' }, { order: 'asc' }],
   });
   return products.map(mapProduct);
@@ -822,7 +825,8 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   const products = await prisma.product.findMany({
     where: {
       featured: true,
-      status: { in: ['LIVE', 'BETA'] }
+      status: { in: ['LIVE', 'BETA'] },
+      slug: { notIn: RETIRED_PRODUCT_SLUGS },
     },
     orderBy: { order: 'asc' },
     take: 3,
@@ -831,6 +835,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
+  if (RETIRED_PRODUCT_SLUGS.includes(slug)) return null;
   const product = await prisma.product.findUnique({
     where: { slug },
   });

@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { getBlogPosts, getAllProducts, getAllServicePages } from '@/lib/data';
+import { getBlogPosts, getProducts, getAllServicePages } from '@/lib/data';
 import { locales } from '@/i18n';
 import { SITE_URL } from '@/lib/seo';
 
@@ -74,7 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let productRoutes: MetadataRoute.Sitemap = [];
   try {
-    const products = await getAllProducts();
+    const products = await getProducts();
 
     productRoutes = locales.flatMap((locale) =>
       products.map((product) => ({

@@ -10,7 +10,7 @@ import {
   Workflow,
   Package
 } from 'lucide-react';
-import { getServicePageBySlug, getAllProducts, getAllServicePages } from '@/lib/data';
+import { getServicePageBySlug, getProducts, getAllServicePages } from '@/lib/data';
 import { localeAlternates } from '@/lib/seo';
 
 interface ServiceDetailPageProps {
@@ -45,7 +45,7 @@ export default async function ServiceDetailPage({ params: { locale, slug } }: Se
   const tCommon = await getTranslations({ locale, namespace: 'common' });
 
   // Get related products
-  const allProducts = await getAllProducts().catch(() => []);
+  const allProducts = await getProducts().catch(() => []);
   const relatedProducts = allProducts.filter((p) =>
     service.relatedProducts.includes(p.slug)
   );

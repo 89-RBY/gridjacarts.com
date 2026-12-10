@@ -78,19 +78,6 @@ export function getPortfolioProjects(locale: string) {
       tags: ['E-Commerce', 'Real-time Inventory', 'Delivery System', 'Payment Gateway'],
     },
     {
-      id: 5,
-      title: 'LeaChatix.com',
-      url: 'https://leachatix.com',
-      category: locale === 'ro' ? 'SaaS AI Platform' : locale === 'en' ? 'SaaS AI Platform' : 'Piattaforma SaaS AI',
-      client: 'LeaChatix',
-      description: locale === 'ro'
-        ? 'Platformă SaaS avansată pentru crearea și gestionarea chatboților AI, cu integrări multiple și dashboard analitic.'
-        : locale === 'en'
-          ? 'Advanced SaaS platform for creating and managing AI chatbots, with multiple integrations and analytics dashboard.'
-          : 'Piattaforma SaaS avanzata per la creazione e gestione di chatbot AI, con integrazioni multiple e dashboard analitico.',
-      tags: ['AI/ML', 'Chatbots', 'SaaS', 'API Integration', 'Analytics'],
-    },
-    {
       id: 7,
       title: 'Ionela Nistor Academy',
       url: 'https://ionelanistor.ro',
