@@ -66,7 +66,7 @@
    ========================================================================== */
 @layer components {
   .section-padding {
-    @apply py-16 md:py-24 lg:py-32;
+    @apply py-16 md:py-24;
   }
 
   .container-custom {
@@ -94,55 +94,63 @@
   }
 
   .tech-card {
-    @apply relative bg-tech-surface border border-tech-border rounded-xl p-6 transition-all duration-300;
-    background-image: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
+    @apply relative rounded-3xl p-7 transition-all duration-300;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 100%);
   }
 
   .tech-card:hover {
-    @apply border-tech-accent/30;
-    box-shadow: 0 0 40px rgba(0, 255, 136, 0.08);
-    transform: translateY(-2px);
+    border-color: rgba(0, 255, 136, 0.3);
+    box-shadow: 0 0 50px -10px rgba(0, 255, 136, 0.18);
   }
 
   .tech-card-glass {
-    @apply relative rounded-xl p-6 transition-all duration-300;
-    background: rgba(26, 33, 50, 0.5);
+    @apply relative rounded-3xl p-7 transition-all duration-300;
+    background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.07);
   }
 
   .tech-card-elevated {
-    @apply bg-tech-elevated border border-tech-border-strong rounded-xl p-6;
-    box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.6);
+    @apply rounded-3xl p-7;
+    background: #0f1626;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8);
   }
 
   /* --- Buttons --- */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-tech-bg bg-tech-accent hover:bg-tech-accent-hover transition-all duration-200;
-    box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4);
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap px-7 py-3.5 rounded-2xl font-semibold text-tech-bg bg-tech-accent transition-all duration-200;
   }
 
   .btn-primary:hover {
-    box-shadow: 0 0 24px 0 rgba(0, 255, 136, 0.4);
-    transform: translateY(-1px);
+    box-shadow: 0 0 40px 0 rgba(0, 255, 136, 0.45);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-tech-text bg-tech-surface border border-tech-border-strong hover:border-tech-accent hover:text-tech-accent transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap px-7 py-3.5 rounded-2xl font-medium text-tech-text transition-all duration-200;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.25);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-tech-text-dim hover:text-tech-accent hover:bg-tech-surface/50 transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-medium text-tech-text-dim hover:text-tech-accent transition-all duration-200;
   }
 
-  /* --- Badges --- */
+  /* --- Badges (same look as the homepage eyebrows) --- */
   .tech-badge {
-    @apply inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-medium rounded-full bg-tech-surface border border-tech-border-strong text-tech-text-dim;
+    @apply inline-flex items-center gap-2 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.16em] rounded-full text-tech-text-dim;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .tech-badge-accent {
-    @apply inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-medium rounded-full bg-tech-accent/10 border border-tech-accent/30 text-tech-accent;
+    @apply inline-flex items-center gap-2 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.16em] rounded-full bg-tech-accent/10 border border-tech-accent/30 text-tech-accent;
   }
 
   .tech-badge-live::before {
@@ -222,8 +230,8 @@
   /* --- Animated border (gradient) --- */
   .tech-border-gradient {
     position: relative;
-    background: var(--tech-surface);
-    border-radius: 0.75rem;
+    background: #0f1626;
+    border-radius: 1.5rem;
   }
 
   .tech-border-gradient::before {

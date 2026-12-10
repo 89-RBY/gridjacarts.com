@@ -69,11 +69,11 @@ export default function Footer({ locale }: FooterProps) {
   };
 
   return (
-    <footer className="relative bg-tech-bg border-t border-tech-border text-tech-text-dim">
+    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-tech-bg text-tech-text-dim">
       {/* Top gradient line */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-tech-accent/30 to-transparent" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8 sm:pt-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="space-y-4">
@@ -88,7 +88,7 @@ export default function Footer({ locale }: FooterProps) {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-tech-surface border border-tech-border flex items-center justify-center text-tech-text-dim hover:text-tech-accent hover:border-tech-accent/40 transition-all"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-tech-text-dim transition-all hover:border-tech-accent/40 hover:text-tech-accent"
                   aria-label={social.name}
                 >
                   <social.icon className="w-4 h-4" />
@@ -99,8 +99,8 @@ export default function Footer({ locale }: FooterProps) {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-tech-text-muted mb-4">
-              {'//'} {t('quickLinks')}
+            <h3 className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-tech-text-muted">
+              {t('quickLinks')}
             </h3>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
@@ -118,8 +118,8 @@ export default function Footer({ locale }: FooterProps) {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-tech-text-muted mb-4">
-              {'//'} {t('contact')}
+            <h3 className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-tech-text-muted">
+              {t('contact')}
             </h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
@@ -157,8 +157,8 @@ export default function Footer({ locale }: FooterProps) {
 
           {/* Newsletter */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-tech-text-muted mb-4">
-              {'//'} {t('newsletter')}
+            <h3 className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-tech-text-muted">
+              {t('newsletter')}
             </h3>
             <p className="text-sm text-tech-text-dim mb-4 leading-relaxed">{t('newsletterText')}</p>
             <form onSubmit={handleNewsletterSubmit} className="space-y-2">
@@ -181,12 +181,12 @@ export default function Footer({ locale }: FooterProps) {
                 placeholder={tCommon('email')}
                 required
                 disabled={loading || success}
-                className="w-full px-4 py-2.5 bg-tech-surface border border-tech-border rounded-lg text-sm text-tech-text placeholder-tech-text-muted focus:outline-none focus:border-tech-accent focus:ring-1 focus:ring-tech-accent disabled:opacity-50 font-mono"
+                className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-tech-text placeholder-tech-text-muted focus:border-tech-accent focus:outline-none focus:ring-1 focus:ring-tech-accent disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={loading || success}
-                className="btn-primary w-full !py-2.5"
+                className="btn-primary w-full !py-3"
               >
                 {success && <Check className="w-4 h-4" />}
                 {loading
@@ -204,10 +204,18 @@ export default function Footer({ locale }: FooterProps) {
           </div>
         </div>
 
+        {/* Oversized wordmark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-16 select-none whitespace-nowrap text-center font-display text-[17vw] font-bold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(0,255,136,0.22)] lg:text-[13.5rem]"
+        >
+          Gridjac Arts
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-tech-border">
+        <div className="mt-10 border-t border-white/[0.06] pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-tech-text-muted font-mono">
+            <p className="text-sm text-tech-text-muted">
               © {new Date().getFullYear()} {tCommon('brand')}. {t('rights')}.
             </p>
             <div className="flex gap-6">

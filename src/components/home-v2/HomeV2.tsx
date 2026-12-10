@@ -19,6 +19,7 @@ import { getPortfolioProjects, screenshotFor } from '@/lib/portfolio';
 import HeroField from './HeroField';
 import { AutomationSteps, LoadBars, Reveal, Spotlight, TiltStage } from './motion';
 import { CLIENT_NAMES, homeCopy } from './content';
+import { Eyebrow } from './ui';
 
 const WHATSAPP = 'https://wa.me/393203779506';
 const MORE_PROJECTS = [
@@ -30,15 +31,6 @@ const MORE_PROJECTS = [
   'https://soluzionepraticheauto.it',
 ];
 const PULI = '/images/products/puligestpro';
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-tech-text-dim">
-      <span className="h-1.5 w-1.5 rounded-full bg-tech-accent shadow-[0_0_8px_#00ff88]" />
-      {children}
-    </div>
-  );
-}
 
 function BrowserFrame({ src, domain, alt, sizes, priority = false, className = '' }: { src: string; domain: string; alt: string; sizes: string; priority?: boolean; className?: string }) {
   return (
