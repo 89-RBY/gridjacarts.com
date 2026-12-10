@@ -90,8 +90,13 @@ export default function CorsiAiPage({ params: { locale } }: CorsiAiPageProps) {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative pt-32 pb-20 tech-grid-bg overflow-hidden">
-        <div className="absolute inset-0 bg-tech-radial pointer-events-none" />
+      <section className="relative -mt-20 overflow-hidden pb-20 pt-36 sm:pt-44">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="v2-aurora absolute -left-[10%] -top-[30%] h-[70%] w-[55%] rounded-full bg-tech-accent/[0.12]" />
+          <div className="v2-aurora absolute -right-[10%] -top-[10%] h-[70%] w-[50%] rounded-full bg-tech-cyan/[0.1] [animation-delay:-7s]" />
+          <div className="v2-grid absolute inset-0" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-tech-bg" />
+        </div>
         <div className="container-custom relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -100,10 +105,10 @@ export default function CorsiAiPage({ params: { locale } }: CorsiAiPageProps) {
                 <span className="font-mono text-[11px]">{t.badge}</span>
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-display font-bold mb-6 text-tech-text leading-[1.08]">
+              <h1 className="v2-h2 font-display font-bold mb-5 text-tech-text">
                 {t.title}
               </h1>
-              <p className="text-xl md:text-2xl tech-gradient-text font-display font-semibold mb-6">
+              <p className="v2-serif v2-shine text-3xl md:text-4xl mb-6 pr-2">
                 {t.titleAccent}
               </p>
               <p className="text-lg text-tech-text-dim leading-relaxed mb-8 max-w-xl">
@@ -131,7 +136,7 @@ export default function CorsiAiPage({ params: { locale } }: CorsiAiPageProps) {
             </div>
 
             {/* Pain points card */}
-            <div className="tech-card-elevated p-8">
+            <div className="tech-card-elevated p-8 sm:p-10">
               <h2 className="text-xl font-display font-semibold text-tech-text mb-6">
                 {t.painTitle}
               </h2>
@@ -149,12 +154,12 @@ export default function CorsiAiPage({ params: { locale } }: CorsiAiPageProps) {
       </section>
 
       {/* Levels */}
-      <section id="programma" className="section-padding bg-tech-surface/30">
+      <section id="programma" className="section-padding">
         <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-tech-text mb-3">
+          <h2 className="v2-h2 font-display font-bold text-tech-text mb-4">
             {t.programTitle}
           </h2>
-          <p className="text-tech-text-dim mb-12">{t.programSubtitle}</p>
+          <p className="text-lg text-tech-text-dim mb-12">{t.programSubtitle}</p>
 
           <div className="grid md:grid-cols-3 gap-6">
             {t.levels.map((level, i) => (
@@ -179,7 +184,7 @@ export default function CorsiAiPage({ params: { locale } }: CorsiAiPageProps) {
       {/* Modules */}
       <section className="section-padding">
         <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-tech-text mb-12">
+          <h2 className="v2-h2 font-display font-bold text-tech-text mb-12">
             {t.modulesTitle}
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -197,9 +202,9 @@ export default function CorsiAiPage({ params: { locale } }: CorsiAiPageProps) {
       </section>
 
       {/* Volunteers */}
-      <section className="section-padding bg-tech-surface/30">
+      <section className="section-padding">
         <div className="container-custom">
-          <div className="tech-border-gradient rounded-2xl">
+          <div className="tech-border-gradient rounded-[32px]">
             <div className="grid lg:grid-cols-2 gap-10 p-8 md:p-12">
               <div>
                 <div className="tech-badge-accent mb-6">
@@ -426,9 +431,9 @@ export default function CorsiAiPage({ params: { locale } }: CorsiAiPageProps) {
       </section>
 
       {/* FAQ */}
-      <section className="section-padding bg-tech-surface/30">
+      <section className="section-padding">
         <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-tech-text mb-12">
+          <h2 className="v2-h2 font-display font-bold text-tech-text mb-12">
             {t.faqTitle}
           </h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-5xl">

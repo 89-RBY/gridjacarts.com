@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Logo from '@/components/Logo';
 import { Lock, Mail, AlertCircle } from 'lucide-react';
+import { Eyebrow } from '@/components/home-v2/ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -72,23 +73,25 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
   const t = labels[locale as keyof typeof labels] || labels.en;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-tech-bg p-4 tech-grid-bg">
-      <div className="absolute inset-0 bg-tech-radial pointer-events-none" />
-      <div className="w-full max-w-md relative z-10">
-        <div className="tech-card-elevated tech-border-gradient !p-8">
-          <div className="flex justify-center mb-8">
+    <div className="relative -mt-20 flex min-h-screen items-center justify-center overflow-hidden px-4 pb-16 pt-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="v2-aurora absolute -left-[10%] top-[5%] h-[60%] w-[55%] rounded-full bg-tech-accent/[0.12]" />
+        <div className="v2-aurora absolute -right-[10%] bottom-0 h-[60%] w-[50%] rounded-full bg-tech-cyan/[0.1] [animation-delay:-7s]" />
+        <div className="v2-grid absolute inset-0" />
+      </div>
+      <div className="relative z-10 w-full max-w-md">
+        <div className="rounded-[28px] border border-white/10 bg-[#0b1020]/80 p-8 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-10">
+          <div className="mb-8 flex justify-center">
             <Logo size="lg" />
           </div>
 
-          <div className="tech-badge mb-4 mx-auto w-fit">
-            <span className="font-mono">{'//'} SIGN IN</span>
+          <div className="mb-8 text-center">
+            <Eyebrow className="!mb-4">Sign in</Eyebrow>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-tech-text">{t.title}</h1>
           </div>
-          <h1 className="text-2xl font-display font-bold text-center mb-8 text-tech-text">
-            {t.title}
-          </h1>
 
           {error && (
-            <div className="mb-6 p-4 bg-tech-danger/10 border border-tech-danger/30 rounded-lg flex items-center gap-3 text-tech-danger">
+            <div className="mb-6 flex items-center gap-3 rounded-2xl border border-tech-danger/30 bg-tech-danger/10 p-4 text-tech-danger">
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
               <span className="text-sm">{error}</span>
             </div>
@@ -96,34 +99,30 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-tech-text-muted mb-2">
-                {'//'} {t.email}
-              </label>
+              <label className="mb-2 block text-sm font-medium text-tech-text-dim">{t.email}</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tech-text-muted" />
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-tech-text-muted" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full pl-10 pr-4 py-3 bg-tech-surface border border-tech-border rounded-lg text-tech-text placeholder-tech-text-muted focus:outline-none focus:border-tech-accent focus:ring-1 focus:ring-tech-accent font-mono"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.03] py-3.5 pl-11 pr-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20"
                   placeholder="email@example.com"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-tech-text-muted mb-2">
-                {'//'} {t.password}
-              </label>
+              <label className="mb-2 block text-sm font-medium text-tech-text-dim">{t.password}</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tech-text-muted" />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-tech-text-muted" />
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full pl-10 pr-4 py-3 bg-tech-surface border border-tech-border rounded-lg text-tech-text placeholder-tech-text-muted focus:outline-none focus:border-tech-accent focus:ring-1 focus:ring-tech-accent font-mono"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.03] py-3.5 pl-11 pr-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20"
                   placeholder="••••••••"
                 />
               </div>

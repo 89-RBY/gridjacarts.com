@@ -84,7 +84,7 @@ export default function ContactForm({ locale }: { locale: string }) {
   };
 
   const inputClass =
-    'w-full rounded-lg bg-tech-bg border border-tech-border px-4 py-3 text-tech-text placeholder:text-tech-text-muted focus:outline-none focus:border-tech-accent transition-colors';
+    'w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-tech-text placeholder:text-tech-text-muted focus:outline-none focus:border-tech-accent/60 focus:ring-2 focus:ring-tech-accent/20 transition-colors';
   const labelClass = 'block text-sm font-medium text-tech-text-dim mb-2';
 
   if (submitted) {
@@ -195,7 +195,7 @@ export default function ContactForm({ locale }: { locale: string }) {
       </label>
 
       {error && (
-        <div className="rounded-lg border border-tech-danger/40 bg-tech-danger/10 px-4 py-3 text-sm text-tech-danger">
+        <div className="rounded-xl border border-tech-danger/40 bg-tech-danger/10 px-4 py-3 text-sm text-tech-danger">
           {error}
         </div>
       )}

@@ -1,7 +1,9 @@
 import { useTranslations } from 'next-intl';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { ArrowRight, Bot, Database, Rocket, FlaskConical, Github, Zap } from 'lucide-react';
+import { ArrowRight, Bot, Database, Rocket, Zap } from 'lucide-react';
+import { Reveal, Spotlight } from '@/components/home-v2/motion';
+import { PageHero, SectionHeading } from '@/components/home-v2/ui';
 import { localeAlternates } from '@/lib/seo';
 
 interface LabsPageProps {
@@ -82,213 +84,152 @@ export default function LabsPage({ params: { locale } }: LabsPageProps) {
     },
   ];
 
+  const L = (ro: string, en: string, it: string) => (locale === 'ro' ? ro : locale === 'it' ? it : en);
+
+  const principles = [
+    L('Învățare prin construcție', 'Learn by building', 'Imparare costruendo'),
+    L('Validare rapidă, iterație continuă', 'Fast validation, continuous iteration', 'Validazione rapida, iterazione continua'),
+    L('Open knowledge, selective open source', 'Open knowledge, selective open source', 'Open knowledge, open source selettivo'),
+    L('Impact > hype', 'Impact > hype', 'Impatto > hype'),
+  ];
+
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="relative pt-32 pb-24 tech-grid-bg overflow-hidden">
-        <div className="absolute inset-0 bg-tech-radial pointer-events-none" />
-
-        {/* Floating code decoration */}
-        <div className="absolute top-40 right-10 opacity-10 font-mono text-xs text-tech-accent hidden lg:block pointer-events-none">
-          <div>{`{`}</div>
-          <div className="pl-4">&quot;experiment&quot;: true,</div>
-          <div className="pl-4">&quot;status&quot;: &quot;active&quot;,</div>
-          <div className="pl-4">&quot;impact&quot;: &quot;high&quot;</div>
-          <div>{`}`}</div>
-        </div>
-
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl">
-            <div className="tech-badge-accent mb-6">
-              <FlaskConical className="w-3 h-3" />
-              <span className="font-mono text-[11px]">{t('badge')}</span>
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 text-tech-text leading-[1.05]">
-              {t('title')}
-            </h1>
-            <p className="text-xl md:text-2xl tech-gradient-text font-display font-semibold mb-6">
-              {t('titleAccent')}
-            </p>
-            <p className="text-lg text-tech-text-dim leading-relaxed max-w-2xl">
-              {t('subtitle')}
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow={t('badge')} title={t('title')} accent={t('titleAccent')} subtitle={t('subtitle')} />
 
       {/* Research Areas */}
-      <section className="section-padding bg-tech-surface/30">
+      <section className="relative py-16 sm:py-24">
         <div className="container-custom">
-          <div className="mb-16">
-            <div className="tech-badge mb-4">
-              <span className="font-mono">{'//'} AREAS</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-display font-bold text-tech-text">
-              {t('areas.title')}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <SectionHeading title={t('areas.title')} />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {areas.map((area, i) => (
-              <div key={i} className="tech-card tech-border-gradient group h-full flex flex-col">
-                <div className="w-12 h-12 rounded-lg bg-tech-accent/10 border border-tech-accent/30 flex items-center justify-center mb-4">
-                  <area.icon className="w-5 h-5 text-tech-accent" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-tech-text">{area.title}</h3>
-                <p className="text-sm text-tech-text-dim leading-relaxed flex-1 mb-4">
-                  {area.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {area.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-tech-elevated border border-tech-border text-tech-text-dim"
-                    >
-                      {tag}
+              <Reveal key={i} delay={i * 90}>
+                <Spotlight className="h-full rounded-[28px] border border-white/[0.07] bg-gradient-to-b from-white/[0.045] to-white/[0.01]">
+                  <div className="relative z-[1] flex h-full flex-col p-7 sm:p-8">
+                    <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-tech-accent/25 bg-tech-accent/10 text-tech-accent">
+                      <area.icon className="h-5 w-5" />
                     </span>
-                  ))}
-                </div>
-              </div>
+                    <h3 className="mb-3 font-display text-2xl font-bold text-tech-text">{area.title}</h3>
+                    <p className="mb-6 flex-1 leading-relaxed text-tech-text-dim">{area.description}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {area.tags.map((tag) => (
+                        <span key={tag} className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-tech-text-dim">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </Spotlight>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Experiments list */}
-      <section className="section-padding">
+      <section className="relative py-16 sm:py-24">
         <div className="container-custom">
-          <div className="mb-12">
-            <div className="tech-badge mb-4">
-              <span className="font-mono">{'//'} EXPERIMENTS</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-display font-bold text-tech-text mb-4">
-              {locale === 'ro' && 'Experimente active'}
-              {locale === 'en' && 'Active experiments'}
-              {locale === 'it' && 'Esperimenti attivi'}
-            </h2>
-            <p className="text-lg text-tech-text-dim">
-              {locale === 'ro' && 'Proiecte R&D pe care le dezvoltăm acum'}
-              {locale === 'en' && 'R&D projects we\'re currently working on'}
-              {locale === 'it' && 'Progetti R&D su cui stiamo lavorando ora'}
-            </p>
-          </div>
-
-          <div className="terminal tech-border-gradient max-w-4xl">
-            <div className="terminal-header">
-              <div className="flex gap-2">
-                <div className="terminal-dot bg-[#ff5f57]" />
-                <div className="terminal-dot bg-[#febc2e]" />
-                <div className="terminal-dot bg-[#28c840]" />
-              </div>
-              <div className="flex-1 text-center text-xs text-tech-text-muted font-mono">
-                labs/experiments.log
-              </div>
-            </div>
-            <div className="terminal-body space-y-2">
+          <SectionHeading
+            title={L('Experimente active', 'Active experiments', 'Esperimenti attivi')}
+            subtitle={L('Proiecte R&D pe care le dezvoltăm acum', "R&D projects we're currently working on", 'Progetti R&D su cui stiamo lavorando ora')}
+          />
+          <Reveal>
+            <ul className="max-w-4xl overflow-hidden rounded-[28px] border border-white/[0.07] bg-gradient-to-b from-white/[0.045] to-white/[0.01]">
               {experiments.map((exp, i) => (
-                <div key={i} className="flex items-start gap-4 py-2 border-b border-tech-border last:border-0">
-                  <span className="text-tech-text-muted font-mono text-xs pt-0.5">
-                    [{String(i + 1).padStart(2, '0')}]
-                  </span>
-                  <span className="text-tech-accent font-mono text-sm min-w-[140px] pt-0.5">
-                    {exp.name}
-                  </span>
+                <li key={i} className="flex flex-col gap-2 border-b border-white/[0.06] px-6 py-5 last:border-0 sm:flex-row sm:items-center sm:gap-5 sm:px-8">
+                  <span className="font-mono text-xs text-tech-text-muted">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="min-w-[150px] font-mono text-sm text-tech-accent">{exp.name}</span>
                   <span
-                    className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase border ${
+                    className={`inline-flex w-fit rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                       exp.status === 'LIVE'
-                        ? 'bg-tech-accent/10 border-tech-accent/40 text-tech-accent'
+                        ? 'border-tech-accent/40 bg-tech-accent/10 text-tech-accent'
                         : exp.status === 'BETA'
-                        ? 'bg-tech-cyan/10 border-tech-cyan/40 text-tech-cyan'
-                        : 'bg-tech-warning/10 border-tech-warning/40 text-tech-warning'
+                        ? 'border-tech-cyan/40 bg-tech-cyan/10 text-tech-cyan'
+                        : 'border-tech-warning/40 bg-tech-warning/10 text-tech-warning'
                     }`}
                   >
                     {exp.status}
                   </span>
-                  <span className="text-tech-text-dim text-sm flex-1">{exp.description}</span>
-                </div>
+                  <span className="flex-1 text-sm text-tech-text-dim">{exp.description}</span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </Reveal>
         </div>
       </section>
 
       {/* Philosophy */}
-      <section className="section-padding bg-tech-surface/30">
+      <section className="relative py-16 sm:py-24">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="tech-badge mb-4">
-                <span className="font-mono">{'//'} PHILOSOPHY</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-tech-text">
-                {locale === 'ro' && 'De la experiment la produs'}
-                {locale === 'en' && 'From experiment to product'}
-                {locale === 'it' && 'Dall\'esperimento al prodotto'}
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <Reveal>
+              <h2 className="v2-h2 mb-6 font-display font-bold text-tech-text">
+                {L('De la experiment la produs', 'From experiment to product', "Dall'esperimento al prodotto")}
               </h2>
-              <p className="text-lg text-tech-text-dim leading-relaxed mb-6">
-                {locale === 'ro' && 'Labs este unde ne permitem să greșim. Testăm idei noi, construim prototipuri, validăm ipoteze — rapid și fără presiunea producției.'}
-                {locale === 'en' && 'Labs is where we allow ourselves to fail. We test new ideas, build prototypes, validate hypotheses — fast and without production pressure.'}
-                {locale === 'it' && 'Labs è dove ci permettiamo di sbagliare. Testiamo idee nuove, costruiamo prototipi, validiamo ipotesi — veloci e senza la pressione della produzione.'}
+              <p className="mb-6 text-lg leading-relaxed text-tech-text-dim">
+                {L(
+                  'Labs este unde ne permitem să greșim. Testăm idei noi, construim prototipuri, validăm ipoteze — rapid și fără presiunea producției.',
+                  'Labs is where we allow ourselves to fail. We test new ideas, build prototypes, validate hypotheses — fast and without production pressure.',
+                  'Labs è dove ci permettiamo di sbagliare. Testiamo idee nuove, costruiamo prototipi, validiamo ipotesi — veloci e senza la pressione della produzione.'
+                )}
               </p>
-              <p className="text-lg text-tech-text-dim leading-relaxed">
-                {locale === 'ro' && 'Cele mai bune experimente devin produse. Restul ne învață lecții valoroase pe care le aplicăm în proiectele clienților.'}
-                {locale === 'en' && 'The best experiments become products. The rest teach us valuable lessons we apply in client projects.'}
-                {locale === 'it' && 'I migliori esperimenti diventano prodotti. Gli altri ci insegnano lezioni preziose che applichiamo nei progetti dei clienti.'}
+              <p className="text-lg leading-relaxed text-tech-text-dim">
+                {L(
+                  'Cele mai bune experimente devin produse. Restul ne învață lecții valoroase pe care le aplicăm în proiectele clienților.',
+                  'The best experiments become products. The rest teach us valuable lessons we apply in client projects.',
+                  'I migliori esperimenti diventano prodotti. Gli altri ci insegnano lezioni preziose che applichiamo nei progetti dei clienti.'
+                )}
               </p>
-            </div>
+            </Reveal>
 
-            <div className="tech-card-glass">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-tech-accent/10 border border-tech-accent/30 flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-tech-accent" />
-                </div>
-                <div className="text-xs font-mono uppercase text-tech-text-muted tracking-wider">
-                  {'//'} principles
-                </div>
+            <Reveal delay={120}>
+              <div className="relative overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#070b14] p-7 sm:p-10">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-tech-accent/10 blur-[80px]" />
+                <span className="relative mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-tech-accent/25 bg-tech-accent/10 text-tech-accent shadow-[0_0_30px_-8px_rgba(0,255,136,0.6)]">
+                  <Zap className="h-5 w-5" />
+                </span>
+                <ol className="relative space-y-5">
+                  {principles.map((p, i) => (
+                    <li key={i} className="flex items-baseline gap-4 text-lg text-tech-text">
+                      <span className="v2-outline-num font-display text-3xl font-bold">0{i + 1}</span>
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <ul className="space-y-4 text-tech-text-dim">
-                <li className="flex items-start gap-3">
-                  <span className="text-tech-accent font-mono">01.</span>
-                  <span>{locale === 'ro' ? 'Învățare prin construcție' : locale === 'it' ? 'Imparare costruendo' : 'Learn by building'}</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-tech-accent font-mono">02.</span>
-                  <span>{locale === 'ro' ? 'Validare rapidă, iterație continuă' : locale === 'it' ? 'Validazione rapida, iterazione continua' : 'Fast validation, continuous iteration'}</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-tech-accent font-mono">03.</span>
-                  <span>{locale === 'ro' ? 'Open knowledge, selective open source' : locale === 'it' ? 'Open knowledge, open source selettivo' : 'Open knowledge, selective open source'}</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-tech-accent font-mono">04.</span>
-                  <span>{locale === 'ro' ? 'Impact > hype' : locale === 'it' ? 'Impatto > hype' : 'Impact > hype'}</span>
-                </li>
-              </ul>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="section-padding">
+      <section className="relative pb-24 pt-8">
         <div className="container-custom">
-          <div className="tech-card-elevated text-center py-12 px-6 max-w-3xl mx-auto tech-border-gradient">
-            <h2 className="text-2xl md:text-3xl font-display font-bold mb-4 text-tech-text">
-              {locale === 'ro' && 'Vrei să colaborezi cu Labs?'}
-              {locale === 'en' && 'Want to collaborate with Labs?'}
-              {locale === 'it' && 'Vuoi collaborare con Labs?'}
-            </h2>
-            <p className="text-tech-text-dim mb-8 max-w-xl mx-auto">
-              {locale === 'ro' && 'Căutăm proiecte pilot, parteneriate R&D și provocări tehnice interesante.'}
-              {locale === 'en' && 'We\'re looking for pilot projects, R&D partnerships and interesting technical challenges.'}
-              {locale === 'it' && 'Cerchiamo progetti pilota, partnership R&D e sfide tecniche interessanti.'}
-            </p>
-            <Link href={`/${locale}/contact`} className="btn-primary">
-              {tCommon('bookCall')}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          <Reveal>
+            <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[36px] border border-white/10 px-6 py-16 text-center sm:px-12">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <div className="v2-aurora absolute -left-1/4 top-0 h-full w-3/4 rounded-full bg-tech-accent/20" />
+                <div className="v2-aurora absolute -right-1/4 bottom-0 h-full w-3/4 rounded-full bg-tech-cyan/20 [animation-delay:-9s]" />
+                <div className="v2-grid absolute inset-0 opacity-60" />
+              </div>
+              <div className="relative">
+                <h2 className="v2-h2 mb-5 font-display font-bold text-tech-text">
+                  {L('Vrei să colaborezi cu Labs?', 'Want to collaborate with Labs?', 'Vuoi collaborare con Labs?')}
+                </h2>
+                <p className="mx-auto mb-10 max-w-xl text-lg text-tech-text-dim">
+                  {L(
+                    'Căutăm proiecte pilot, parteneriate R&D și provocări tehnice interesante.',
+                    "We're looking for pilot projects, R&D partnerships and interesting technical challenges.",
+                    'Cerchiamo progetti pilota, partnership R&D e sfide tecniche interessanti.'
+                  )}
+                </p>
+                <Link href={`/${locale}/contact`} className="btn-primary">
+                  {tCommon('bookCall')}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

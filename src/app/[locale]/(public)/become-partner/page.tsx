@@ -17,7 +17,10 @@ import {
   BookOpen,
   Globe,
   ChevronRight,
+  ArrowRight,
 } from 'lucide-react';
+import { PageHero, SectionHeading } from '@/components/home-v2/ui';
+import { Reveal, Spotlight } from '@/components/home-v2/motion';
 
 export default function BecomePartnerPage({ params: { locale } }: { params: { locale: string } }) {
   const [formData, setFormData] = useState({
@@ -63,26 +66,31 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
 
   if (submitted) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-purple-900 p-4">
-        <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-12 max-w-2xl text-center">
-          <div className="mb-6 inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30">
-            <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
+      <div className="relative -mt-20 flex min-h-screen items-center justify-center overflow-hidden px-4 pb-16 pt-32">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="v2-aurora absolute -left-[10%] top-[5%] h-[60%] w-[55%] rounded-full bg-tech-accent/[0.12]" />
+          <div className="v2-aurora absolute -right-[10%] bottom-0 h-[60%] w-[50%] rounded-full bg-tech-cyan/[0.1] [animation-delay:-7s]" />
+          <div className="v2-grid absolute inset-0" />
+        </div>
+        <div className="relative max-w-2xl rounded-[32px] border border-white/10 bg-[#0b1020]/80 p-8 text-center shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-12">
+          <div className="mb-6 inline-flex h-20 w-20 items-center justify-center rounded-full border border-tech-accent/30 bg-tech-accent/10">
+            <CheckCircle className="h-10 w-10 text-tech-accent" />
           </div>
-          <h1 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">{t.successTitle}</h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">{t.successMessage}</p>
-          <div className="bg-primary-50 dark:bg-primary-900/20 rounded-xl p-6 text-left">
-            <h3 className="font-semibold mb-2 text-gray-900 dark:text-white">{t.nextSteps}</h3>
-            <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+          <h1 className="mb-4 font-display text-3xl font-bold tracking-tight text-tech-text sm:text-4xl">{t.successTitle}</h1>
+          <p className="mb-8 text-lg text-tech-text-dim">{t.successMessage}</p>
+          <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-6 text-left">
+            <h3 className="mb-3 font-semibold text-tech-text">{t.nextSteps}</h3>
+            <ul className="space-y-2 text-sm text-tech-text-dim">
               <li className="flex items-start gap-2">
-                <ChevronRight className="w-4 h-4 text-primary-600 mt-0.5 flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-tech-accent mt-0.5 flex-shrink-0" />
                 {t.step1}
               </li>
               <li className="flex items-start gap-2">
-                <ChevronRight className="w-4 h-4 text-primary-600 mt-0.5 flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-tech-accent mt-0.5 flex-shrink-0" />
                 {t.step2}
               </li>
               <li className="flex items-start gap-2">
-                <ChevronRight className="w-4 h-4 text-primary-600 mt-0.5 flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-tech-accent mt-0.5 flex-shrink-0" />
                 {t.step3}
               </li>
             </ul>
@@ -93,45 +101,36 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-purple-900">
+    <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section-padding border-b dark:border-gray-800">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/30 rounded-full text-primary-700 dark:text-primary-300 text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
-              {t.badge}
-            </div>
-            <h1 className="text-5xl md:text-6xl font-display font-bold mb-6 gradient-text">{t.title}</h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">{t.subtitle}</p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <a href="#form" className="btn-primary py-4 px-8 text-lg">
-                {t.getStarted}
-              </a>
-              <a href="#benefits" className="btn-secondary py-4 px-8 text-lg">
-                {t.learnMore}
-              </a>
-            </div>
-          </div>
+      <PageHero center eyebrow={t.badge} title={t.title} subtitle={t.subtitle}>
+        <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="#form" className="btn-primary">
+            {t.getStarted}
+            <ArrowRight className="h-5 w-5" />
+          </a>
+          <a href="#benefits" className="btn-secondary">
+            {t.learnMore}
+          </a>
         </div>
-      </section>
+      </PageHero>
 
       {/* Stats Section */}
-      <section className="section-padding bg-white dark:bg-gray-800">
+      <section className="pb-8">
         <div className="container-custom">
-          <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-[28px] border border-white/[0.07] bg-white/[0.07] md:grid-cols-4">
             {[
               { icon: Users, number: '150+', label: t.stat1 },
               { icon: Globe, number: '3', label: t.stat2 },
               { icon: Award, number: '4', label: t.stat3 },
               { icon: TrendingUp, number: '30%', label: t.stat4 },
             ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-100 dark:bg-primary-900/30 mb-4">
-                  <stat.icon className="w-8 h-8 text-primary-600 dark:text-primary-400" />
+              <div key={i} className="bg-tech-bg p-6 text-center sm:p-8">
+                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-tech-accent/25 bg-tech-accent/10">
+                  <stat.icon className="h-5 w-5 text-tech-accent" />
                 </div>
-                <div className="text-4xl font-bold text-gray-900 dark:text-white mb-2">{stat.number}</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">{stat.label}</div>
+                <div className="font-display text-4xl font-bold tracking-tight text-tech-text">{stat.number}</div>
+                <div className="mt-2 text-sm text-tech-text-dim">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -141,12 +140,9 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
       {/* Benefits Section */}
       <section id="benefits" className="section-padding">
         <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 gradient-text">{t.benefitsTitle}</h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300">{t.benefitsSubtitle}</p>
-          </div>
+          <SectionHeading center title={t.benefitsTitle} subtitle={t.benefitsSubtitle} />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
             {[
               {
                 icon: DollarSign,
@@ -185,30 +181,28 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                 color: 'from-indigo-500 to-purple-600',
               },
             ].map((benefit, i) => (
-              <div
-                key={i}
-                className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
-              >
-                <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br ${benefit.color} mb-6`}>
-                  <benefit.icon className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">{benefit.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{benefit.description}</p>
-              </div>
+              <Reveal key={i} delay={(i % 3) * 80} className="h-full">
+                <Spotlight className="h-full rounded-[28px] border border-white/[0.07] bg-gradient-to-b from-white/[0.045] to-white/[0.01]">
+                  <div className="relative z-[1] p-8">
+                    <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-tech-accent/25 bg-tech-accent/10">
+                      <benefit.icon className="h-5 w-5 text-tech-accent" />
+                    </div>
+                    <h3 className="mb-3 font-display text-xl font-semibold text-tech-text">{benefit.title}</h3>
+                    <p className="leading-relaxed text-tech-text-dim">{benefit.description}</p>
+                  </div>
+                </Spotlight>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Tier System Section */}
-      <section className="section-padding bg-white dark:bg-gray-800">
+      <section className="section-padding">
         <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 gradient-text">{t.tierTitle}</h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300">{t.tierSubtitle}</p>
-          </div>
+          <SectionHeading center title={t.tierTitle} subtitle={t.tierSubtitle} />
 
-          <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
             {[
               {
                 name: 'Bronze',
@@ -243,31 +237,30 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                 features: [t.tierPlatinum1, t.tierPlatinum2, t.tierPlatinum3],
               },
             ].map((tier, i) => (
-              <div
-                key={i}
-                className="bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 rounded-2xl p-6 shadow-lg border-2 border-gray-100 dark:border-gray-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all"
-              >
-                <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${tier.color} mb-4`}>
-                  <tier.icon className="w-6 h-6 text-white" />
+              <Reveal key={i} delay={i * 80} className="h-full">
+                <div className={`h-full rounded-[28px] border p-7 transition-colors ${i === 3 ? 'border-tech-accent/40 bg-gradient-to-b from-tech-accent/[0.08] to-white/[0.01]' : 'border-white/[0.07] bg-gradient-to-b from-white/[0.045] to-white/[0.01] hover:border-white/20'}`}>
+                  <div className={`mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${tier.color}`}>
+                    <tier.icon className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="mb-1 font-display text-2xl font-bold text-tech-text">{tier.name}</h3>
+                  <div className="font-display text-4xl font-bold tracking-tight text-tech-accent">{tier.discount}</div>
+                  <div className="mb-5 mt-1 font-mono text-xs uppercase tracking-wider text-tech-text-muted">{tier.revenue}</div>
+                  <ul className="space-y-2.5">
+                    {tier.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-2 text-sm text-tech-text-dim">
+                        <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-tech-accent" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">{tier.name}</h3>
-                <div className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">{tier.discount}</div>
-                <div className="text-sm text-gray-500 dark:text-gray-400 mb-4">{tier.revenue}</div>
-                <ul className="space-y-2">
-                  {tier.features.map((feature, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-12 p-6 bg-primary-50 dark:bg-primary-900/20 rounded-xl max-w-4xl mx-auto text-center">
-            <Rocket className="w-12 h-12 text-primary-600 dark:text-primary-400 mx-auto mb-4" />
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+          <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-4 rounded-[28px] border border-white/[0.07] bg-white/[0.03] p-7 text-center sm:flex-row sm:text-left">
+            <Rocket className="h-10 w-10 flex-shrink-0 text-tech-accent" />
+            <p className="leading-relaxed text-tech-text-dim">
               {t.tierNote}
             </p>
           </div>
@@ -277,31 +270,25 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
       {/* How It Works Section */}
       <section className="section-padding">
         <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 gradient-text">{t.howItWorksTitle}</h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300">{t.howItWorksSubtitle}</p>
-          </div>
+          <SectionHeading center title={t.howItWorksTitle} subtitle={t.howItWorksSubtitle} />
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {[
               { number: '01', title: t.how1Title, description: t.how1Desc, icon: Send },
               { number: '02', title: t.how2Title, description: t.how2Desc, icon: CheckCircle },
               { number: '03', title: t.how3Title, description: t.how3Desc, icon: Rocket },
             ].map((step, i) => (
               <div key={i} className="relative">
-                {i < 2 && (
-                  <div className="hidden md:block absolute top-12 left-full w-full h-0.5 bg-gradient-to-r from-primary-200 to-transparent dark:from-primary-800 -translate-x-4" />
-                )}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg relative">
-                  <div className="absolute -top-6 left-8 w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">
-                    {step.number}
+                <Reveal delay={i * 110} className="h-full">
+                  <div className="relative h-full rounded-[28px] border border-white/[0.07] bg-gradient-to-b from-white/[0.045] to-white/[0.01] p-8">
+                    <div className="flex items-start justify-between">
+                      <span className="v2-outline-num font-display text-6xl font-bold">{step.number}</span>
+                      <step.icon className="h-6 w-6 text-tech-accent" />
+                    </div>
+                    <h3 className="mb-3 mt-6 font-display text-xl font-semibold text-tech-text">{step.title}</h3>
+                    <p className="leading-relaxed text-tech-text-dim">{step.description}</p>
                   </div>
-                  <div className="mt-8">
-                    <step.icon className="w-10 h-10 text-primary-600 dark:text-primary-400 mb-4" />
-                    <h3 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">{step.title}</h3>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{step.description}</p>
-                  </div>
-                </div>
+                </Reveal>
               </div>
             ))}
           </div>
@@ -309,15 +296,12 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
       </section>
 
       {/* Form Section */}
-      <section id="form" className="section-padding bg-white dark:bg-gray-800">
+      <section id="form" className="section-padding">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 gradient-text">{t.formTitle}</h2>
-              <p className="text-xl text-gray-600 dark:text-gray-300">{t.formSubtitle}</p>
-            </div>
+            <SectionHeading center title={t.formTitle} subtitle={t.formSubtitle} />
 
-            <form onSubmit={handleSubmit} className="bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 rounded-2xl p-8 md:p-12 shadow-xl border border-gray-100 dark:border-gray-700">
+            <form onSubmit={handleSubmit} className="relative rounded-[32px] border border-white/10 bg-[#0b1020]/80 p-7 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] md:p-12">
               {/* Honeypot field - invisible to humans, filled by bots */}
               <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}>
                 <input
@@ -331,15 +315,15 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
               </div>
 
               {error && (
-                <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-lg">
-                  <p className="text-red-700 dark:text-red-400 text-sm font-medium">{error}</p>
+                <div className="mb-6 rounded-2xl border border-tech-danger/30 bg-tech-danger/10 p-4">
+                  <p className="text-sm font-medium text-tech-danger">{error}</p>
                 </div>
               )}
 
               <div className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                    <label className="mb-2 block text-sm font-medium text-tech-text-dim">
                       {t.companyName} *
                     </label>
                     <input
@@ -347,13 +331,13 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                       required
                       value={formData.companyName}
                       onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                      className="w-full p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20"
                       placeholder={t.companyNamePlaceholder}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                    <label className="mb-2 block text-sm font-medium text-tech-text-dim">
                       {t.contactPerson} *
                     </label>
                     <input
@@ -361,7 +345,7 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                       required
                       value={formData.contactPerson}
                       onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
-                      className="w-full p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20"
                       placeholder={t.contactPersonPlaceholder}
                     />
                   </div>
@@ -369,7 +353,7 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                    <label className="mb-2 block text-sm font-medium text-tech-text-dim">
                       {t.email} *
                     </label>
                     <input
@@ -377,13 +361,13 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20"
                       placeholder={t.emailPlaceholder}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                    <label className="mb-2 block text-sm font-medium text-tech-text-dim">
                       {t.phone} *
                     </label>
                     <input
@@ -391,14 +375,14 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20"
                       placeholder={t.phonePlaceholder}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                  <label className="mb-2 block text-sm font-medium text-tech-text-dim">
                     {t.address} *
                   </label>
                   <input
@@ -406,13 +390,13 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                     required
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20"
                     placeholder={t.addressPlaceholder}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                  <label className="mb-2 block text-sm font-medium text-tech-text-dim">
                     {t.taxId} *
                   </label>
                   <input
@@ -420,13 +404,13 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                     required
                     value={formData.taxId}
                     onChange={(e) => setFormData({ ...formData, taxId: e.target.value })}
-                    className="w-full p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20"
                     placeholder={t.taxIdPlaceholder}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                  <label className="mb-2 block text-sm font-medium text-tech-text-dim">
                     {t.message} *
                   </label>
                   <textarea
@@ -434,7 +418,7 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 transition-all resize-none"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-4 text-tech-text placeholder-tech-text-muted transition-colors focus:border-tech-accent/60 focus:outline-none focus:ring-2 focus:ring-tech-accent/20 resize-none"
                     placeholder={t.messagePlaceholder}
                   />
                 </div>
@@ -442,11 +426,11 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full btn-primary py-5 text-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all"
+                  className="btn-primary w-full gap-3 py-4 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-tech-bg/30 border-t-tech-bg rounded-full animate-spin" />
                       {t.submitting}
                     </>
                   ) : (
@@ -457,7 +441,7 @@ export default function BecomePartnerPage({ params: { locale } }: { params: { lo
                   )}
                 </button>
 
-                <p className="text-center text-sm text-gray-500 dark:text-gray-400">
+                <p className="text-center text-sm text-tech-text-muted">
                   {t.privacyNote}
                 </p>
               </div>

@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { localeAlternates } from '@/lib/seo';
+import { PageHero } from '@/components/home-v2/ui';
 
 interface PageProps {
     params: { locale: string };
@@ -149,13 +150,20 @@ export default function PrivacyPage({ params: { locale } }: PageProps) {
     };
 
     return (
-        <div className="container-custom py-12 md:py-20">
-            <div className="max-w-4xl mx-auto">
-                <h1 className="text-3xl md:text-4xl font-bold mb-8">{t('privacy')}</h1>
-                <div className="prose dark:prose-invert max-w-none">
-                    {content[locale as keyof typeof content] || content.en}
+        <div className="min-h-screen">
+            <PageHero size="md" title={t('privacy')} />
+            <section className="pb-24">
+                <div className="container-custom">
+                    <div className="max-w-3xl text-[17px] leading-relaxed text-tech-text-dim
+                    [&>p:first-child]:font-mono [&>p:first-child]:text-xs [&>p:first-child]:uppercase [&>p:first-child]:tracking-[0.16em] [&>p:first-child]:text-tech-text-muted
+                    [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-tech-text [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:pb-3 [&_h2]:border-b [&_h2]:border-white/10
+                    [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-tech-text [&_h3]:mt-8 [&_h3]:mb-3
+                    [&_p]:mb-5 [&_a]:text-tech-accent [&_strong]:text-tech-text
+                    [&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_li]:marker:text-tech-accent">
+                        {content[locale as keyof typeof content] || content.en}
+                    </div>
                 </div>
-            </div>
+            </section>
         </div>
     );
 }
