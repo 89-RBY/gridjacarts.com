@@ -6,6 +6,7 @@ import { getProducts } from '@/lib/data';
 import { localeAlternates } from '@/lib/seo';
 import { PageHero } from '@/components/home-v2/ui';
 import { Reveal, Spotlight } from '@/components/home-v2/motion';
+import { noCacheIfBuildWithoutDb } from '@/lib/build-time';
 
 interface ProductsPageProps {
   params: { locale: string };
@@ -29,6 +30,7 @@ export default async function ProductsPage({ params: { locale } }: ProductsPageP
   try {
     products = await getProducts();
   } catch {
+    noCacheIfBuildWithoutDb();
     products = [];
   }
 

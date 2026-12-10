@@ -14,6 +14,7 @@ import { getServicePageBySlug, getProducts, getAllServicePages } from '@/lib/dat
 import { localeAlternates } from '@/lib/seo';
 import { Eyebrow, PageHero } from '@/components/home-v2/ui';
 import { Reveal } from '@/components/home-v2/motion';
+import { noCacheIfBuildWithoutDb } from '@/lib/build-time';
 
 interface ServiceDetailPageProps {
   params: { locale: string; slug: string };
@@ -47,7 +48,10 @@ export default async function ServiceDetailPage({ params: { locale, slug } }: Se
   const tCommon = await getTranslations({ locale, namespace: 'common' });
 
   // Get related products
-  const allProducts = await getProducts().catch(() => []);
+  const allProducts = await getProducts().catch(() => {
+    noCacheIfBuildWithoutDb();
+    return [];
+  });
   const relatedProducts = allProducts.filter((p) =>
     service.relatedProducts.includes(p.slug)
   );
