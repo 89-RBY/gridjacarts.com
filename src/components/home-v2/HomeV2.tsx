@@ -239,11 +239,19 @@ export default function HomeV2({ locale }: { locale: string }) {
       <section id="prodotti" className="relative py-16 sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/3 h-[60%] bg-[radial-gradient(ellipse_at_center,rgba(0,212,255,0.08),transparent_65%)]" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-14 max-w-3xl">
-            <Eyebrow>{c.products.eyebrow}</Eyebrow>
-            <h2 className="v2-h2 font-display font-bold text-tech-text">{c.products.title}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-tech-text-dim">{c.products.subtitle}</p>
-          </Reveal>
+          <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <Reveal className="max-w-3xl">
+              <Eyebrow>{c.products.eyebrow}</Eyebrow>
+              <h2 className="v2-h2 font-display font-bold text-tech-text">{c.products.title}</h2>
+              <p className="mt-5 text-lg leading-relaxed text-tech-text-dim">{c.products.subtitle}</p>
+            </Reveal>
+            <Reveal delay={100}>
+              <Link href={`/${locale}/products`} className="group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-tech-text-dim hover:text-tech-accent">
+                {c.products.viewAll}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Reveal>
+          </div>
 
           {/* PuliGestPro */}
           <Reveal>

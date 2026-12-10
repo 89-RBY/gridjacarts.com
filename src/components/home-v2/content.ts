@@ -28,6 +28,7 @@ export interface HomeCopy {
     title: string;
     subtitle: string;
     ownBadge: string;
+    viewAll: string;
     puli: { tag: string; text: string; features: string[]; cta: string };
     cumparatura: { tag: string; text: string; cta: string };
     ponte: { tag: string; text: string; cta: string };
@@ -106,6 +107,7 @@ const it: HomeCopy = {
     title: 'Non solo per i clienti. Costruiamo anche prodotti nostri.',
     subtitle: 'Software che progettiamo, sviluppiamo e gestiamo ogni giorno, con lo stesso metodo che usiamo per i progetti dei clienti.',
     ownBadge: 'Prodotto Gridjac Arts',
+    viewAll: 'Tutti i prodotti',
     puli: {
       tag: 'Gestionale · iPhone, iPad, Mac, Browser',
       text: 'Il gestionale per le imprese di pulizia. L’ufficio pianifica turni e squadre, gli operatori chiudono gli interventi dal telefono con checklist e foto, e Maria, l’assistente AI, segnala cosa va sistemato e propone le modifiche.',
@@ -225,6 +227,7 @@ const en: HomeCopy = {
     title: 'Not just for clients. We build our own products too.',
     subtitle: 'Software we design, build and run every day, with the same method we use for client projects.',
     ownBadge: 'Gridjac Arts product',
+    viewAll: 'All products',
     puli: {
       tag: 'Management software · iPhone, iPad, Mac, Browser',
       text: 'Management software for cleaning companies. The office plans shifts and teams, staff close jobs from their phone with checklists and photos, and Maria, the AI assistant, flags what needs fixing and proposes the changes.',
@@ -344,6 +347,7 @@ const ro: HomeCopy = {
     title: 'Nu doar pentru clienți. Construim și produse proprii.',
     subtitle: 'Software pe care îl proiectăm, îl dezvoltăm și îl administrăm zilnic, cu aceeași metodă pe care o folosim pentru proiectele clienților.',
     ownBadge: 'Produs Gridjac Arts',
+    viewAll: 'Toate produsele',
     puli: {
       tag: 'Software de gestiune · iPhone, iPad, Mac, Browser',
       text: 'Software de gestiune pentru firmele de curățenie. Biroul planifică turele și echipele, angajații închid intervențiile de pe telefon cu checklist și fotografii, iar Maria, asistentul AI, semnalează ce trebuie rezolvat și propune modificările.',
