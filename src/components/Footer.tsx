@@ -28,6 +28,7 @@ export default function Footer({ locale }: FooterProps) {
     { name: tNav('about'), href: `/${locale}/about` },
     { name: tNav('blog'), href: `/${locale}/blog` },
     { name: tNav('contact'), href: `/${locale}/contact` },
+    { name: tNav('becomePartner'), href: `/${locale}/become-partner` },
   ];
 
   const socialLinks = [

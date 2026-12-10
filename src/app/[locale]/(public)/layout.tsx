@@ -1,5 +1,5 @@
 import { unstable_setRequestLocale } from 'next-intl/server';
-import Header from '@/components/Header';
+import NavV2 from '@/components/home-v2/NavV2';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
@@ -15,8 +15,8 @@ export default function PublicLayout({
   unstable_setRequestLocale(locale);
   return (
     <div className="min-h-screen flex flex-col">
-      <Header locale={locale} />
-      <main className="flex-grow pt-16">
+      <NavV2 locale={locale} />
+      <main className="flex-grow pt-20">
         {children}
       </main>
       <Footer locale={locale} />

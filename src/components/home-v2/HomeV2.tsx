@@ -73,7 +73,7 @@ export default function HomeV2({ locale }: { locale: string }) {
   const areaIcons = [Workflow, Monitor, Smartphone];
 
   return (
-    <div className="v2 relative overflow-x-clip">
+    <div className="v2 relative -mt-20 overflow-x-clip">
       {/* ============================ HERO ============================ */}
       <section className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">

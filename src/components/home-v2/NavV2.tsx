@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, User, X } from 'lucide-react';
 import Logo from '@/components/Logo';
 
 const LOCALES = ['it', 'en', 'ro'] as const;
@@ -37,7 +37,21 @@ export default function NavV2({ locale }: { locale: string }) {
     { name: t('blog'), href: `/${locale}/blog` },
   ];
 
-  const localeHref = (l: string) => pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${l}`);
+  // Language links: prefer the page's hreflang alternates (blog posts have a different slug per language)
+  const [alternates, setAlternates] = useState<Record<string, string>>({});
+  useEffect(() => {
+    const found: Record<string, string> = {};
+    document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((link) => {
+      const lang = link.getAttribute('hreflang');
+      if (lang && (LOCALES as readonly string[]).includes(lang)) {
+        try {
+          found[lang] = new URL(link.href).pathname;
+        } catch {}
+      }
+    });
+    setAlternates(found);
+  }, [pathname]);
+  const localeHref = (l: string) => alternates[l] ?? pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${l}`);
 
   return (
     <>
@@ -84,6 +98,13 @@ export default function NavV2({ locale }: { locale: string }) {
                 </a>
               ))}
             </div>
+            <Link
+              href={`/${locale}/login`}
+              aria-label="Login"
+              className="hidden h-10 w-10 items-center justify-center rounded-xl text-tech-text-muted transition-colors hover:text-tech-text lg:flex"
+            >
+              <User className="h-4 w-4" />
+            </Link>
             <Link
               href={`/${locale}/contact`}
               className="group hidden items-center gap-1.5 rounded-xl bg-tech-accent px-4 py-2.5 text-sm font-semibold text-tech-bg transition-all hover:shadow-[0_0_28px_rgba(0,255,136,0.45)] sm:inline-flex"

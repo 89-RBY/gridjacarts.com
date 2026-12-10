@@ -3,6 +3,7 @@
 type Link = { label: string; href: string };
 
 export interface HomeCopy {
+  metaTitle: string;
   hero: {
     eyebrow: string;
     titleStart: string;
@@ -46,6 +47,7 @@ export interface HomeCopy {
 }
 
 const it: HomeCopy = {
+  metaTitle: 'Software su misura, AI e automazioni per aziende',
   hero: {
     eyebrow: 'Software house · AI · Automazioni',
     titleStart: 'Software su misura che',
@@ -166,6 +168,7 @@ const it: HomeCopy = {
 };
 
 const en: HomeCopy = {
+  metaTitle: 'Custom software, AI and automation for businesses',
   hero: {
     eyebrow: 'Software house · AI · Automation',
     titleStart: 'Custom software that',
@@ -286,6 +289,7 @@ const en: HomeCopy = {
 };
 
 const ro: HomeCopy = {
+  metaTitle: 'Software la comandă, AI și automatizări pentru companii',
   hero: {
     eyebrow: 'Software house · AI · Automatizări',
     titleStart: 'Software la comandă care',
