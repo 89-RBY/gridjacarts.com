@@ -37,6 +37,24 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   return posts.map(mapBlogPost);
 }
 
+// Old posts carry a misspelled brand ("GridjaCards"): normalise it on read so pages,
+// metadata and JSON-LD always say Gridjac Arts (an admin save then writes it back fixed).
+const fixBrand = (text: string) => text.replace(/Gridja\s?Cards/gi, 'Gridjac Arts');
+
+// Posts kept in the database but not shown publicly: 2024 duplicates of the 2026 guides
+// and the article about the discontinued LeaChatix product.
+export const HIDDEN_BLOG_SLUGS = [
+  'ghid-complet-web-design-modern-2024',
+  'seo-ghid-complet-optimizare-motoare-cautare-2024',
+  'ai-chatbot-conversions-2024',
+];
+
+export function isPublicBlogPost(post: BlogPost): boolean {
+  if (post.status !== 'published') return false;
+  const slugs = [post.slug, post.slugs.ro, post.slugs.en, post.slugs.it];
+  return !slugs.some((s) => HIDDEN_BLOG_SLUGS.includes(s));
+}
+
 function mapBlogPost(post: {
   id: string;
   slug: string;
@@ -68,21 +86,21 @@ function mapBlogPost(post: {
       it: post.slugIt || post.slug,
     },
     title: {
-      ro: post.titleRo,
-      en: post.titleEn,
-      it: post.titleIt,
+      ro: fixBrand(post.titleRo),
+      en: fixBrand(post.titleEn),
+      it: fixBrand(post.titleIt),
     },
     content: {
-      ro: post.contentRo,
-      en: post.contentEn,
-      it: post.contentIt,
+      ro: fixBrand(post.contentRo),
+      en: fixBrand(post.contentEn),
+      it: fixBrand(post.contentIt),
     },
     excerpt: {
-      ro: post.excerptRo,
-      en: post.excerptEn,
-      it: post.excerptIt,
+      ro: fixBrand(post.excerptRo),
+      en: fixBrand(post.excerptEn),
+      it: fixBrand(post.excerptIt),
     },
-    author: post.author,
+    author: fixBrand(post.author),
     imageUrl: post.imageUrl,
     tags: JSON.parse(post.tags),
     status: post.status as 'draft' | 'published',

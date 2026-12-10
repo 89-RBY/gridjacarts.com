@@ -1,6 +1,6 @@
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getBlogPosts } from '@/lib/data';
+import { getBlogPosts, isPublicBlogPost } from '@/lib/data';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { localeAlternates } from '@/lib/seo';
 import { PageHero } from '@/components/home-v2/ui';
@@ -30,7 +30,7 @@ export default async function BlogPage({ params: { locale } }: BlogPageProps) {
   let posts: Awaited<ReturnType<typeof getBlogPosts>> = [];
   try {
     const allPosts = await getBlogPosts();
-    posts = allPosts.filter((post) => post.status === 'published');
+    posts = allPosts.filter(isPublicBlogPost);
   } catch {
     posts = [];
   }

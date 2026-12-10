@@ -10,8 +10,10 @@ export const SITE_URL = 'https://gridjacarts.com';
 export function localeAlternates(locale: string, path: string = '') {
   return {
     canonical: `${SITE_URL}/${locale}${path}`,
-    languages: Object.fromEntries(
-      locales.map((l) => [l, `${SITE_URL}/${l}${path}`])
-    ),
+    languages: {
+      ...Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`])),
+      // Visitors whose language is none of ours get the English version
+      'x-default': `${SITE_URL}/en${path}`,
+    },
   };
 }

@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { getBlogPosts, getProducts, getAllServicePages } from '@/lib/data';
+import { getBlogPosts, getProducts, getAllServicePages, isPublicBlogPost } from '@/lib/data';
 import { locales } from '@/i18n';
 import { SITE_URL } from '@/lib/seo';
 
@@ -9,7 +9,10 @@ export const revalidate = 3600; // Revalidate every hour
 
 function withLanguageAlternates(path: string) {
   return {
-    languages: Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`])),
+    languages: {
+      ...Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`])),
+      'x-default': `${SITE_URL}/en${path}`,
+    },
   };
 }
 
@@ -52,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
     const posts = await getBlogPosts();
-    const publishedPosts = posts.filter((post) => post.status === 'published');
+    const publishedPosts = posts.filter(isPublicBlogPost);
 
     // Each locale has its own slug; the legacy `slug` field is the Romanian one and
     // isn't the canonical URL for /it and /en.

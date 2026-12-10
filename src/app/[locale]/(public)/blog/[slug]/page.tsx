@@ -1,7 +1,7 @@
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getBlogPostBySlug } from '@/lib/data';
+import { getBlogPostBySlug, isPublicBlogPost } from '@/lib/data';
 import { Calendar, User, ArrowLeft, Tag } from 'lucide-react';
 import BlogPostWrapper from '@/components/BlogPostWrapper';
 import { marked } from 'marked';
@@ -37,6 +37,7 @@ export async function generateMetadata({ params: { locale, slug } }: BlogPostPag
           'ro': `${SITE_URL}/ro/blog/${post.slugs.ro}`,
           'en': `${SITE_URL}/en/blog/${post.slugs.en}`,
           'it': `${SITE_URL}/it/blog/${post.slugs.it}`,
+          'x-default': `${SITE_URL}/en/blog/${post.slugs.en}`,
         },
       },
     };
@@ -50,7 +51,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: BlogPos
   const post = await getBlogPostBySlug(slug, locale);
   const t = await getTranslations({ locale, namespace: 'blog' });
 
-  if (!post || post.status !== 'published') {
+  if (!post || !isPublicBlogPost(post)) {
     notFound();
   }
 
