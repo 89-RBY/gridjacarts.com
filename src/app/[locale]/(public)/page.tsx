@@ -23,7 +23,7 @@ import { getFeaturedProducts } from '@/lib/data';
 import { localeAlternates } from '@/lib/seo';
 import { getPortfolioProjects, screenshotFor } from '@/lib/portfolio';
 
-const HOME_PROJECT_URLS = ['https://lifebody.ch', 'https://cumparatura.ro', 'https://leachatix.com'];
+const HOME_PROJECT_URLS = ['https://puligestpro.it', 'https://lifebody.ch', 'https://cumparatura.ro'];
 
 interface HomePageProps {
   params: { locale: string };

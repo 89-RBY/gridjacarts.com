@@ -11,6 +11,20 @@ export function screenshotFor(url: string) {
 export function getPortfolioProjects(locale: string) {
   return [
     {
+      id: 12,
+      title: 'PuliGestPro',
+      url: 'https://puligestpro.it',
+      category: locale === 'ro' ? 'Software de gestiune · iOS, Mac, Web' : locale === 'en' ? 'Management Software · iOS, Mac, Web' : 'Gestionale · iOS, Mac, Web',
+      client: 'PuliGestPro',
+      ownProduct: true,
+      description: locale === 'ro'
+        ? 'Software de gestiune pentru firmele de curățenie, pe iPhone, iPad, Mac și browser: ture, echipe și condominii, check-in cu GPS, checklist din caietul de sarcini și fotografii. Include Maria, asistentul AI care cunoaște firma și propune modificările, și un avizier online cu cod QR pentru fiecare condominiu.'
+        : locale === 'en'
+          ? 'Management software for cleaning companies on iPhone, iPad, Mac and browser: shifts, teams and buildings, GPS check-in, checklists from the service spec and photos. Includes Maria, an AI assistant that knows the company and proposes changes, and an online notice board with a QR code for every building.'
+          : 'Il gestionale per le imprese di pulizia su iPhone, iPad, Mac e browser: turni, squadre e condomini, check-in con GPS, checklist dal capitolato e foto. Include Maria, l\u2019assistente AI che conosce l\u2019impresa e propone le modifiche, e una bacheca online con QR code per ogni condominio.',
+      tags: ['iOS', 'macOS', 'Web App', 'AI Assistant', 'SaaS'],
+    },
+    {
       id: 1,
       title: 'Cumparatura.ro',
       url: 'https://cumparatura.ro',
@@ -75,20 +89,6 @@ export function getPortfolioProjects(locale: string) {
           ? 'Advanced SaaS platform for creating and managing AI chatbots, with multiple integrations and analytics dashboard.'
           : 'Piattaforma SaaS avanzata per la creazione e gestione di chatbot AI, con integrazioni multiple e dashboard analitico.',
       tags: ['AI/ML', 'Chatbots', 'SaaS', 'API Integration', 'Analytics'],
-    },
-    {
-      id: 6,
-      title: 'FirmaContact',
-      url: 'https://firmacontact.ro',
-      category: locale === 'ro' ? 'Platformă B2B' : locale === 'en' ? 'B2B Platform' : 'Piattaforma B2B',
-      client: 'FirmaContact',
-      ownProduct: true,
-      description: locale === 'ro'
-        ? 'Bază de date cu firmele active din România, cu cifră de afaceri, profit și angajați din datele ONRC, plus campanii SMS și email trimise din aceeași platformă.'
-        : locale === 'en'
-          ? 'Database of active companies in Romania, with turnover, profit and employees from official registry data, plus SMS and email campaigns sent from the same platform.'
-          : 'Database delle aziende attive in Romania, con fatturato, utile e dipendenti dai dati ufficiali del registro imprese, più campagne SMS ed email inviate dalla stessa piattaforma.',
-      tags: ['B2B', 'Company Database', 'Lead Generation', 'SMS Campaigns', 'Email Campaigns'],
     },
     {
       id: 7,
