@@ -316,15 +316,23 @@ export default function HomeV2({ locale }: { locale: string }) {
             {/* Ponte */}
             <Reveal delay={160}>
               <Spotlight className="h-full overflow-hidden rounded-[28px] border border-white/[0.07] bg-white/[0.025]">
-                <div className="relative z-[1] flex h-full flex-col p-7 sm:p-9">
-                  <PonteViz />
+                <a href="https://ponte.gridjacarts.com" target="_blank" rel="noopener noreferrer" className="group relative z-[1] flex h-full flex-col p-7 sm:p-9">
+                  <div className="overflow-hidden rounded-xl">
+                    <div className="transition-transform duration-700 group-hover:scale-[1.03]">
+                      <BrowserFrame src="/images/portfolio/ponte.gridjacarts.com.webp" domain="ponte.gridjacarts.com" alt="Ponte" sizes="(max-width: 768px) 90vw, 560px" />
+                    </div>
+                  </div>
                   <div className="mt-7 flex items-center justify-between gap-3">
                     <h3 className="font-display text-2xl font-bold text-tech-text">Ponte</h3>
                     <span className="shrink-0 whitespace-nowrap rounded-full border border-tech-accent/30 bg-tech-accent/10 px-2.5 py-0.5 text-[11px] font-semibold text-tech-accent">{c.products.ownBadge}</span>
                   </div>
                   <div className="mt-1 font-mono text-[11px] uppercase tracking-wider text-tech-cyan">{c.products.ponte.tag}</div>
                   <p className="mt-4 leading-relaxed text-tech-text-dim">{c.products.ponte.text}</p>
-                </div>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-tech-text group-hover:text-tech-accent">
+                    {c.products.ponte.cta}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </a>
               </Spotlight>
             </Reveal>
           </div>
@@ -572,29 +580,6 @@ function SitesViz() {
       <BrowserFrame src="/images/portfolio/bfmnserranderoma.it.webp" domain="bfmnserranderoma.it" alt="" sizes="(max-width: 1024px) 80vw, 460px" className="w-[82%]" />
       <div className="absolute bottom-0 right-2 w-[26%]">
         <PhoneFrame src={`${PULI}/iphone-worker-home.webp`} alt="" sizes="140px" />
-      </div>
-    </div>
-  );
-}
-
-function PonteViz() {
-  return (
-    <div className="relative flex aspect-[16/10] items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0b1020] px-[10%]" aria-hidden="true">
-      <div className="v2-grid absolute inset-0 opacity-50" />
-      <svg viewBox="0 0 400 250" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
-        <path d="M95 140 Q 200 20 305 140" fill="none" stroke="url(#v2ponte)" strokeWidth="2" className="v2-flow" />
-        <defs>
-          <linearGradient id="v2ponte" x1="0" x2="1">
-            <stop offset="0" stopColor="#00ff88" />
-            <stop offset="1" stopColor="#00d4ff" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <div className="relative flex h-20 w-24 flex-col items-center justify-center rounded-xl border border-tech-accent/30 bg-tech-accent/10 text-tech-accent shadow-[0_0_40px_-8px_rgba(0,255,136,0.5)] sm:h-24 sm:w-28">
-        <Monitor className="h-9 w-9" />
-      </div>
-      <div className="relative flex h-24 w-14 flex-col items-center justify-center rounded-2xl border border-tech-cyan/30 bg-tech-cyan/10 text-tech-cyan shadow-[0_0_40px_-8px_rgba(0,212,255,0.5)] sm:h-28 sm:w-16">
-        <Smartphone className="h-7 w-7" />
       </div>
     </div>
   );

@@ -25,6 +25,20 @@ export function getPortfolioProjects(locale: string) {
       tags: ['iOS', 'macOS', 'Web App', 'AI Assistant', 'SaaS'],
     },
     {
+      id: 13,
+      title: 'Ponte',
+      url: 'https://ponte.gridjacarts.com',
+      category: locale === 'ro' ? 'Aplicație · Mac, iPad, iPhone' : locale === 'en' ? 'App · Mac, iPad, iPhone' : 'App · Mac, iPad, iPhone',
+      client: 'Ponte',
+      ownProduct: true,
+      description: locale === 'ro'
+        ? 'Aplicație pentru a-ți deschide Mac-ul de pe iPad, iPhone sau alt Mac, din orice rețea, cu conexiune criptată end-to-end. Pentru asistență, persoana ajutată îți citește doar un ID și un cod de unică folosință, fără să-și creeze un cont.'
+        : locale === 'en'
+          ? 'App to open your Mac from an iPad, iPhone or another Mac, on any network, end-to-end encrypted. For remote support, the person being helped just reads you an ID and a one-time code, with no account needed.'
+          : 'App per aprire il tuo Mac dall\u2019iPad, dall\u2019iPhone o da un altro Mac, su qualsiasi rete, con collegamento cifrato da un capo all\u2019altro. Per l\u2019assistenza, chi ha bisogno di aiuto ti legge un ID e un codice usa e getta, senza creare alcun account.',
+      tags: ['macOS', 'iPadOS', 'iOS', 'Remote Desktop', 'End-to-end encryption'],
+    },
+    {
       id: 1,
       title: 'Cumparatura.ro',
       url: 'https://cumparatura.ro',

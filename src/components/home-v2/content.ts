@@ -30,7 +30,7 @@ export interface HomeCopy {
     ownBadge: string;
     puli: { tag: string; text: string; features: string[]; cta: string };
     cumparatura: { tag: string; text: string; cta: string };
-    ponte: { tag: string; text: string };
+    ponte: { tag: string; text: string; cta: string };
   };
   results: {
     eyebrow: string;
@@ -118,8 +118,9 @@ const it: HomeCopy = {
       cta: 'Visita il sito',
     },
     ponte: {
-      tag: 'App · Controllo remoto',
-      text: 'Controlla i tuoi dispositivi da remoto: per dare assistenza ai clienti o per usare i tuoi computer quando non sei in ufficio.',
+      tag: 'App · Mac, iPad, iPhone',
+      text: 'Il tuo Mac, ovunque tu sia: lo apri dall’iPad, dall’iPhone o da un altro Mac, su qualsiasi rete, con collegamento cifrato da un capo all’altro. E per dare assistenza basta che l’altra persona ti legga un ID e un codice usa e getta.',
+      cta: 'Scopri Ponte',
     },
   },
   results: {
@@ -236,8 +237,9 @@ const en: HomeCopy = {
       cta: 'Visit the site',
     },
     ponte: {
-      tag: 'App · Remote control',
-      text: 'Control your devices remotely: to support your clients or to use your own computers when you are away from the office.',
+      tag: 'App · Mac, iPad, iPhone',
+      text: 'Your Mac, wherever you are: open it from your iPad, iPhone or another Mac, on any network, end-to-end encrypted. To help someone, they just read you an ID and a one-time code.',
+      cta: 'Discover Ponte',
     },
   },
   results: {
@@ -354,8 +356,9 @@ const ro: HomeCopy = {
       cta: 'Vizitează site-ul',
     },
     ponte: {
-      tag: 'Aplicație · Control de la distanță',
-      text: 'Controlează-ți dispozitivele de la distanță: pentru a oferi asistență clienților sau pentru a-ți folosi calculatoarele când nu ești la birou.',
+      tag: 'Aplicație · Mac, iPad, iPhone',
+      text: 'Mac-ul tău, oriunde ai fi: îl deschizi de pe iPad, iPhone sau alt Mac, din orice rețea, cu conexiune criptată end-to-end. Iar pentru asistență, celălalt îți citește doar un ID și un cod de unică folosință.',
+      cta: 'Descoperă Ponte',
     },
   },
   results: {
