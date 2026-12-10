@@ -46,4 +46,5 @@ jobs:
 
       - name: Tell Coolify to pull the new image
         if: ${{ env.COOLIFY_WEBHOOK != '' }}
-        run: curl -fsS --max-time 60 -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_WEBHOOK"
+        run: |
+          curl -fsS --max-time 60 -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_WEBHOOK"
