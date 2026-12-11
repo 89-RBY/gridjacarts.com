@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { prisma } from '@/lib/prisma'; // Ensure you have this import correctly set up for your project structure
+import { sendLeadToHub } from '@/lib/hub';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,6 +64,23 @@ export async function POST(request: NextRequest) {
     }
 
     console.log('[ContactAPI] Validation passed, preparing to send email');
+
+    // Save the request in Gridjac Hub first, so it is not lost even if the email fails
+    const extra = [
+      website && `Sito web: ${website}`,
+      revenue && `Fatturato: ${revenue}`,
+      selectedPackage && `Pacchetto: ${selectedPackage}`,
+    ].filter(Boolean);
+    await sendLeadToHub({
+      name,
+      email,
+      phone,
+      message: [message, extra.length ? extra.join('\n') : null].filter(Boolean).join('\n\n') || undefined,
+      source: source || 'Modulo contatti',
+      utm_source,
+      utm_medium,
+      utm_campaign,
+    });
 
     // Email HTML template
     const emailHTML = `
@@ -194,7 +212,7 @@ Richiesta ricevuta il ${new Date().toLocaleString('it-IT')}
     });
 
     await transporter.sendMail({
-      from: `"GridjaCards - Richieste Clienti" <${process.env.SMTP_USER}>`,
+      from: `"Gridjac Arts - Richieste Clienti" <${process.env.SMTP_USER}>`,
       to: 'robert.gridjac@gridjacarts.com',
       replyTo: email,
       subject: subject || `Nuova richiesta da ${name}${selectedPackage ? ` - ${selectedPackage}` : ''}`,
